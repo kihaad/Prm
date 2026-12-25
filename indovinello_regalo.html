@@ -1,47 +1,89 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f0e8">
-  <title>Il tuo regalo è sotto chiave</title>
+  <title>Un regalo da risolvere</title>
   <style>
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 32px 22px;
-      background: #f4f0e8;
-      color: #252525;
-      font-family: Georgia, 'Times New Roman', serif;
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 28px 16px; background: #f5f0e5; color: #29251f;
+      font-family: Georgia, "Times New Roman", serif;
     }
     main {
-      width: min(100%, 620px);
-      text-align: center;
-      line-height: 1.8;
-      font-size: clamp(18px, 3.8vw, 22px);
+      width: min(100%, 620px); background: #fffdf8; padding: 34px 26px;
+      border: 1px solid #d8c99f; border-radius: 12px; text-align: center;
+      box-shadow: 0 12px 35px rgba(48, 37, 18, .08);
     }
-    h1 {
-      margin: 0 0 34px;
-      font-size: clamp(23px, 5vw, 31px);
-      line-height: 1.3;
-      font-weight: 600;
-      letter-spacing: .035em;
+    .eyebrow {
+      font: 600 12px/1.4 Arial, sans-serif; letter-spacing: .18em;
+      text-transform: uppercase; color: #9b792d; margin-bottom: 18px;
     }
-    p { margin: 0 0 18px; }
-    .question { margin-top: 34px; font-weight: 600; }
+    h1 { font-size: clamp(26px, 6vw, 38px); font-weight: normal; margin: 0 0 24px; }
+    .riddle { font-size: 18px; line-height: 1.75; margin: 0 auto 25px; }
+    input {
+      width: min(100%, 330px); padding: 13px 14px; border: 1px solid #bca66c;
+      border-radius: 6px; font-size: 16px; text-align: center; background: white;
+    }
+    button, .ticket-link {
+      display: inline-block; margin-top: 14px; padding: 13px 22px;
+      border: 0; border-radius: 6px; background: #9b792d; color: white;
+      font: 600 14px Arial, sans-serif; letter-spacing: .04em;
+      text-decoration: none; cursor: pointer;
+    }
+    button:hover, .ticket-link:hover { background: #785b20; }
+    #feedback { min-height: 24px; margin: 14px 0 0; color: #9b3e31; font: 14px Arial, sans-serif; }
+    #reveal { display: none; margin-top: 26px; border-top: 1px solid #e6dcc3; padding-top: 25px; }
+    #reveal h2 { font-size: 30px; margin: 0 0 8px; color: #9b792d; }
+    #reveal p { line-height: 1.6; }
+    .coupon-preview { display: block; width: min(100%, 420px); height: auto; margin: 22px auto 8px; border-radius: 5px; }
+    .small { font: 12px/1.5 Arial, sans-serif; color: #6d6659; }
   </style>
 </head>
 <body>
-  <main>
-    <h1>IL TUO REGALO È SOTTO CHIAVE...</h1>
-    <p>Non sono una prigione, ma potresti restare chiuso dentro.</p>
-    <p>Ti chiudono dentro, ma non sei prigioniero.</p>
-    <p>Hai un tempo limitato, ma nessuno ti insegue.</p>
-    <p>La porta è chiusa. La soluzione è tutta nella tua testa.</p>
-    <p class="question">Che cosa ti aspetta?</p>
-  </main>
+<main>
+  <div class="eyebrow">Una piccola sfida ti aspetta</div>
+  <h1>Questo regalo non si scarta.<br>Si risolve.</h1>
+
+  <section id="puzzle">
+    <p class="riddle">
+      Non sono una prigione, ma potresti restare chiuso dentro.<br>
+      Ti chiudono dentro, ma non sei prigioniero.<br>
+      Hai un tempo limitato, ma nessuno ti insegue.<br>
+      La porta è chiusa. La soluzione è tutta nella tua testa.<br><br>
+      <strong>Che cosa ti aspetta?</strong>
+    </p>
+    <input id="answer" type="text" placeholder="Scrivi la risposta" autocomplete="off" aria-label="La tua risposta">
+    <br>
+    <button id="check" type="button">VERIFICA</button>
+    <p id="feedback" aria-live="polite"></p>
+  </section>
+
+  <section id="reveal" aria-live="polite">
+    <div class="eyebrow">Caso risolto!</div>
+    <h2>ESCAPE ROOM!</h2>
+    <p>La prossima avventura ci aspetta a Roma.<br>In due, naturalmente ❤️<br>La data la scegliamo insieme.</p>
+    <img class="coupon-preview" src="coupon-escape-room.png" alt="Gold Coupon per una Escape Room di Time Adventures">
+    <a class="ticket-link" href="coupon-escape-room.pdf" target="_blank" rel="noopener">🎟️ APRI IL TUO REGALO</a>
+    <p class="small">Il coupon è valido fino al 15/06/2027. Prenotazione obbligatoria.</p>
+  </section>
+</main>
+<script>
+  const answer = document.getElementById('answer');
+  const feedback = document.getElementById('feedback');
+  function checkAnswer() {
+    const value = answer.value.trim().toLocaleLowerCase('it-IT').replace(/[^a-zà-ÿ]/g, '');
+    if (value === 'escaperoom') {
+      document.getElementById('puzzle').style.display = 'none';
+      document.getElementById('reveal').style.display = 'block';
+    } else {
+      feedback.textContent = 'Non è questa la soluzione. Riprova!';
+      answer.focus();
+    }
+  }
+  document.getElementById('check').addEventListener('click', checkAnswer);
+  answer.addEventListener('keydown', event => { if (event.key === 'Enter') checkAnswer(); });
+</script>
 </body>
 </html>
